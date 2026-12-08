@@ -7,7 +7,7 @@
 import { ArrowRight, Copy, CornerDownLeft, Github, Hash, Mail, Search, Sparkles, SunMoon } from 'lucide-astro';
 import { withBase } from '../lib/url';
 import { githubUrl, navLinks, site } from '../data/site';
-import { projects } from '../data/projects';
+import { projectUrl, projects } from '../data/projects';
 
 type Action = 'nav' | 'copy' | 'theme' | 'link' | 'go';
 
@@ -41,7 +41,7 @@ const commands: Command[] = [
     label: project.title,
     hint: project.stack.slice(0, 3).join(' · '),
     action: 'link' as const,
-    value: project.repo,
+    value: projectUrl(project),
     keywords: `${project.stack.join(' ')} ${project.category} codigo repo`,
     icon: ArrowRight,
   })),

@@ -76,16 +76,20 @@ const headingId = `project-${project.slug}`;
 
     <div class="flex-1 pt-5" aria-hidden="true"></div>
     <div class="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-dashed border-line-strong pt-4 text-sm">
-      <a
-        href={project.repo}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="arrow-link inline-flex items-center gap-1.5 font-medium text-fg transition-colors hover:text-accent"
-      >
-        <Github size={15} aria-hidden="true" />
-        Código
-        <span class="sr-only">de {project.title} en GitHub</span>
-      </a>
+      {
+        project.repo && (
+          <a
+            href={project.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="arrow-link inline-flex items-center gap-1.5 font-medium text-fg transition-colors hover:text-accent"
+          >
+            <Github size={15} aria-hidden="true" />
+            Código
+            <span class="sr-only">de {project.title} en GitHub</span>
+          </a>
+        )
+      }
       {
         project.demo && (
           <a
