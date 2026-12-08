@@ -54,6 +54,8 @@ export const projects: Project[] = [
     category: 'fullstack',
     stack: ['TypeScript', 'React 19', 'Tailwind CSS', 'Express 5', 'Prisma', 'PostgreSQL', 'Zod', 'Playwright'],
     repo: gh('Gestion_CRAISA'),
+    image: 'projects/gestion-craisa.webp',
+    imageAlt: 'Dashboard de Gestión de leads de CRAISA con datos ficticios',
     mockup: 'dashboard',
     year: 2026,
     featured: true,
@@ -102,17 +104,6 @@ export const projects: Project[] = [
     imageAlt: 'Portada del sitio web de CRAISA',
     mockup: 'store',
     year: 2026,
-  },
-  {
-    slug: 'novack-frontend',
-    title: 'Novack',
-    description:
-      'Frontend, hecho en equipo, de una plataforma de gestión de proveedores: registro e inicio de sesión, citas, instituciones, empleados, chat y gráficas.',
-    category: 'frontend',
-    stack: ['Next.js 15', 'TypeScript', 'shadcn/ui', 'React Hook Form', 'Zod', 'Recharts'],
-    repo: gh('novack-frontend'),
-    mockup: 'dashboard',
-    year: 2025,
   },
 ];
 
