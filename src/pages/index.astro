@@ -421,12 +421,17 @@ const pad = (value: number): string => String(value).padStart(2, '0');
     cards.forEach((card, index) => {
       const next = cards[index + 1];
       if (!next) return;
-      gsap.to(card, {
-        scale: 0.9,
-        filter: 'brightness(0.4) blur(1px)',
-        ease: 'none',
-        scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 20%', scrub: true },
-      });
+      // El filtro inicial va explícito: desde `none`, GSAP parte de brightness(0) y la tarjeta salta a negro.
+      gsap.fromTo(
+        card,
+        { scale: 1, filter: 'brightness(1) blur(0px)' },
+        {
+          scale: 0.9,
+          filter: 'brightness(0.4) blur(1px)',
+          ease: 'none',
+          scrollTrigger: { trigger: next, start: 'top 60%', end: 'top 20%', scrub: true },
+        },
+      );
     });
 
     /* Apariciones simples */

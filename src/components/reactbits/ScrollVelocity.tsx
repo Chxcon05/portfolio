@@ -1,4 +1,4 @@
-// @ts-nocheck -- Componente de React Bits (https://reactbits.dev, MIT) copiado tal cual vía su registro shadcn.
+// @ts-nocheck -- Componente de React Bits (https://reactbits.dev, MIT) copiado vía su registro shadcn, con un ajuste local en useScroll.
 // El proyecto usa `noUncheckedIndexedAccess` y este código de terceros no; se excluye del chequeo para no reescribirlo.
 'use client';
 
@@ -145,6 +145,13 @@ function VelocityText({
   const scaleY = useMotionValue(1);
   const scrollOptions = scrollContainerRef ? { container: scrollContainerRef } : {};
   const { scrollY } = useScroll(scrollOptions);
+
+  // Ajuste local: useScroll arranca en 0 y, al hidratarse la isla a mitad de página, su primera
+  // lectura parecería un scroll de miles de px. Se parte de la posición real, sin velocidad.
+  useLayoutEffect(() => {
+    scrollY.jump(scrollContainerRef?.current ? scrollContainerRef.current.scrollTop : window.scrollY);
+  }, [scrollY, scrollContainerRef]);
+
   const scrollVelocity = useVelocity(scrollY);
   const smoothVelocity = useSpring(scrollVelocity, { damping, stiffness });
   const velocityFactor = useTransform(
